@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F7F4EE" />
+  <title>Joshua Ronald Castelino — Fine Art Portfolio</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="images/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <span class="eyebrow">Fine Artist &amp; Muralist</span>
+        <h1 class="artist-name">Joshua Ronald Castelino</h1>
+      </div>
+
+      <nav class="primary-nav" aria-label="Primary pages">
+        <button class="page-tab active" data-page="portfolio">Portfolio</button>
+        <button class="page-tab" data-page="about">About the Artist</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="page-portfolio" class="container page-view active">
+    <section class="intro-banner">
+      <p class="intro-lead">
+        A curated archive of <strong>paintings</strong>, large-scale <strong>murals</strong>, and observational <strong>pencil drawings</strong> exploring form, light, and visual storytelling.
+      </p>
+
+      <div class="filter-bar" role="group" aria-label="Filter artworks by medium">
+        <button class="filter-btn active" data-category="all">All Works</button>
+        <button class="filter-btn" data-category="painting">Paintings</button>
+        <button class="filter-btn" data-category="mural">Murals</button>
+        <button class="filter-btn" data-category="pencil">Pencil Drawings</button>
+      </div>
+    </section>
+
+    <div class="gallery-meta">
+      <span id="work-count">Showing all works</span>
+    </div>
+
+    <section id="gallery-grid" class="gallery-grid" aria-live="polite"></section>
+  </main>
+
+  <main id="page-about" class="container page-view" hidden>
+    <section class="about-layout">
+      <div class="about-portrait-card">
+        <div class="portrait-frame">
+          <img
+            src="images/artist-portrait.jpg"
+            alt="Joshua Ronald Castelino"
+            onerror="this.parentElement.classList.add('no-photo')"
+          />
+          <div class="portrait-fallback">JRC</div>
+        </div>
+        <div class="about-quick-facts">
+          <div class="fact-row">
+            <span class="fact-label">Based in</span>
+            <span class="fact-value">Mumbai, India</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Education</span>
+            <span class="fact-value">BFA (First Class), Sir J.J. School of Art</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Disciplines</span>
+            <span class="fact-value">Paintings, Murals &amp; Pencil Drawings</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-story-card">
+        <span class="eyebrow">Artist Statement &amp; Practice</span>
+        <h2 class="about-heading">Crafting narrative depth across intimate paper studies and monumental walls.</h2>
+
+        <p class="about-body">
+          Joshua Ronald Castelino is a Mumbai-based fine artist, muralist, and educator whose practice bridges classical observational rigor with contemporary visual storytelling. Graduating with a first-class degree in Fine Arts from Sir J.J. School of Art, his work moves fluidly between tactile graphite and charcoal drawings, layered canvas paintings, and architectural murals.
+        </p>
+
+        <p class="about-body">
+          Whether directing large collaborative wall installations—including a 10-meter exhibition painting and multi-wall murals—or capturing subtle shifts in tonal light on textured paper, each piece is grounded in composition, draftsmanship, and human presence.
+        </p>
+
+        <div class="highlights-grid">
+          <div class="highlight-box">
+            <h3>Selected Exhibitions</h3>
+            <ul>
+              <li>133rd All India Annual Art Exhibition, Bombay Art Society</li>
+              <li>Collaborative 10m Exhibition Painting &amp; Murals, Arena Animation</li>
+            </ul>
+          </div>
+          <div class="highlight-box">
+            <h3>Commissions &amp; Inquiries</h3>
+            <p>
+              Available for custom canvas paintings, site-specific interior or exterior murals, and commissioned pencil portraits.
+            </p>
+            <a href="mailto:joshua@example.com" class="cta-link">Inquire About a Commission &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button id="lb-close" class="lb-close" aria-label="Close artwork view">&times;</button>
+      <div class="lb-image-wrap">
+        <img id="lb-img" src="" alt="" />
+      </div>
+      <div class="lb-details">
+        <div>
+          <span id="lb-category" class="badge"></span>
+          <h2 id="lb-title" class="lb-title"></h2>
+          <p id="lb-specs" class="lb-specs"></p>
+          <div class="lb-divider"></div>
+          <h3 class="desc-label">About This Work</h3>
+          <p id="lb-notes" class="lb-notes"></p>
+        </div>
+
+        <div class="lb-controls">
+          <button id="lb-prev" class="nav-btn" aria-label="Previous artwork">&larr; Previous</button>
+          <button id="lb-next" class="nav-btn" aria-label="Next artwork">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Joshua Ronald Castelino. All rights reserved.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
