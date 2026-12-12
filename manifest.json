@@ -1,0 +1,21 @@
+{
+  "name": "Joshua Ronald Castelino — Art Portfolio",
+  "short_name": "JRC Art",
+  "description": "Paintings, murals, and pencil drawings by Joshua Ronald Castelino.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F4EE",
+  "theme_color": "#F7F4EE",
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
