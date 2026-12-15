@@ -378,19 +378,27 @@ body {
   background: var(--accent-soft);
 }
 
-/* Lightbox (when clicking an artwork to inspect full-screen) */
+/* Lightbox with smooth zoom-in + downward glide */
 .lightbox {
   position: fixed;
   inset: 0;
   z-index: 50;
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .lightbox.open {
-  display: flex;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .lightbox-backdrop {
@@ -409,8 +417,39 @@ body {
   width: 100%;
   max-height: 92vh;
   overflow-y: auto;
+  scroll-behavior: smooth;
   display: grid;
   grid-template-columns: 1fr;
+  opacity: 0;
+  transform: translateY(-36px) scale(0.92);
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease;
+}
+
+.lightbox.open .lightbox-content {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (min-width: 840px) {
+  .lightbox-content {
+    grid-template-columns: 1.5fr 1fr;
+    overflow: hidden;
+  }
+}
+
+.lb-image-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  transform: scale(0.93);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox.open .lb-image-wrap img {
+  transform: scale(1);
 }
 
 @media (min-width: 840px) {
