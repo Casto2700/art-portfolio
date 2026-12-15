@@ -91,18 +91,17 @@ function renderGallery() {
   gridEl.innerHTML = filteredWorks
     .map(
       (art, idx) => `
-      <article class="art-card" tabindex="0" data-index="${idx}">
-        <div class="art-thumb-wrap">
+      <figure class="art-piece">
+        <div class="art-image-wrap" tabindex="0" data-index="${idx}">
           <img src="${art.image}" alt="${art.title}" loading="lazy" />
         </div>
-        <div class="art-info">
+        <figcaption class="art-caption">
           <span class="badge">${CATEGORY_LABELS[art.category] || art.category}</span>
           <h2 class="art-title">${art.title}</h2>
-          <p class="art-meta">${art.medium} &bull; ${art.year}</p>
-          <p class="art-excerpt">${art.notes}</p>
-          <span class="read-more-hint">View Artwork &amp; Description &rarr;</span>
-        </div>
-      </article>
+          <p class="art-meta">${art.medium} &bull; ${art.dimensions} &bull; ${art.year}</p>
+          <p class="art-description">${art.notes}</p>
+        </figcaption>
+      </figure>
     `
     )
     .join("");
@@ -148,14 +147,14 @@ filterButtons.forEach((btn) => {
 });
 
 gridEl.addEventListener("click", (e) => {
-  const card = e.target.closest(".art-card");
-  if (card) openLightbox(Number(card.dataset.index));
+  const wrap = e.target.closest(".art-image-wrap");
+  if (wrap) openLightbox(Number(wrap.dataset.index));
 });
 
 gridEl.addEventListener("keydown", (e) => {
   if (e.key === "Enter") {
-    const card = e.target.closest(".art-card");
-    if (card) openLightbox(Number(card.dataset.index));
+    const wrap = e.target.closest(".art-image-wrap");
+    if (wrap) openLightbox(Number(wrap.dataset.index));
   }
 });
 
