@@ -28,12 +28,9 @@ body {
 
 /* Header — minimal, blended into the background */
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(18, 26, 36, 0.88);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  position: relative;
+  background: transparent;
+  border-bottom: none;
 }
 
 .header-inner {
